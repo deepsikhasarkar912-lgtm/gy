@@ -1,0 +1,33 @@
+import type { Metadata } from "next";
+import { Inter, Cormorant_Garamond } from "next/font/google";
+import "@/src/styles/globals.css";
+import { Providers } from "@/src/components/Providers";
+import { MandatoryDisclosure } from "@/src/components/MandatoryDisclosure";
+
+const inter = Inter({ subsets: ["latin"] });
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+});
+
+export const metadata: Metadata = {
+  title: "Gem Reserve | Building the Infrastructure for Gemstone Tokenization",
+  description: "Gem Reserve is developing infrastructure for gemstone tokenization. Pre-launch institutional platform. No tokens are currently being offered.",
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${inter.className} ${cormorant.className}`}>
+        <Providers>
+          <MandatoryDisclosure />
+          {children}
+        </Providers>
+      </body>
+    </html>
+  );
+}
