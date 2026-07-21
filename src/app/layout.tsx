@@ -13,6 +13,11 @@ const cormorant = Cormorant_Garamond({
 export const metadata: Metadata = {
   title: "Gem Reserve | Building the Infrastructure for Gemstone Tokenization",
   description: "Gem Reserve is developing infrastructure for gemstone tokenization. Pre-launch institutional platform. No tokens are currently being offered.",
+  icons: {
+    icon: "/favicon (2).png",
+    shortcut: "/favicon (2).png",
+    apple: "/favicon (2).png",
+  },
 };
 
 export default function RootLayout({
