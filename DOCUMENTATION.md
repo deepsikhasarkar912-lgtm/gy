@@ -257,12 +257,21 @@ See `src/components/sections/` for examples of:
 
 ## ⚙️ Environment Variables
 
-Create a `.env.local` file:
+Create a `.env.local` file and set your Cloudpanel database values:
 
 ```env
 # Canonical server timezone for all environments
 # All timestamps should be stored in UTC using ISO 8601 or Unix epoch format.
 TZ=Etc/UTC
+PORT=3000
+
+# Cloudpanel database connection
+DATABASE_HOST=127.0.0.1
+DATABASE_PORT=3306
+DATABASE_NAME=Gemreserve
+DATABASE_USER=Gemreserve2026
+DATABASE_PASSWORD=Gemreserve@2026
+DATABASE_POOL_SIZE=10
 
 # Optional analytics
 NEXT_PUBLIC_GA_ID=your-ga-id
@@ -270,6 +279,10 @@ NEXT_PUBLIC_GA_ID=your-ga-id
 # Optional API
 NEXT_PUBLIC_API_URL=http://localhost:3000/api
 ```
+
+For Cloudpanel deployments, set these same env vars in the Cloudpanel application settings.
+
+Create the required database tables first; see `database-schema.sql` for the schema definitions.
 
 ## 🤝 Contributing
 

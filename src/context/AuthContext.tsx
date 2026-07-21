@@ -43,29 +43,33 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setError(null);
 
     try {
-      // Simulate API call - in production, this would validate against a backend
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-
-      // Simple validation for demo
       if (!email || !password) {
         throw new Error("Email and password are required");
       }
 
-      if (password.length < 6) {
-        throw new Error("Password must be at least 6 characters");
+      const response = await fetch("/api/auth", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ role, email, password }),
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || "Login failed");
       }
 
       const newUser: User = {
-        id: `${role}-${Date.now()}`,
-        email,
-        role,
-        name: email.split("@")[0],
+        id: data.id,
+        email: data.email,
+        role: data.role,
+        name: data.name,
       };
 
       setUser(newUser);
       localStorage.setItem("user", JSON.stringify(newUser));
 
-      // Redirect based on role
       if (role === "admin") {
         router.push("/admin/dashboard");
       } else {

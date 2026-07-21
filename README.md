@@ -85,6 +85,7 @@ src/
 ## 🚀 Build & Deploy
 
 ```bash
+npm install
 npm run build    # Build for production using UTC timezone
 npm start        # Start production server using UTC timezone
 ```
@@ -92,7 +93,24 @@ npm start        # Start production server using UTC timezone
 This project is configured to run with `TZ=Etc/UTC` in production.
 All application timestamps should be stored in UTC using ISO 8601 or Unix epoch format, with local time zone conversion reserved for UI display only.
 
-Deploy to Vercel, Netlify, or any Node.js hosting.
+### Cloudpanel
+
+Use Node.js 24 and App Port `3000`.
+Set these environment variables in Cloudpanel:
+- `TZ=Etc/UTC`
+- `PORT=3000`
+- `DATABASE_HOST=127.0.0.1`
+- `DATABASE_PORT=3306`
+- `DATABASE_NAME=Gemreserve`
+- `DATABASE_USER=Gemreserve2026`
+- `DATABASE_PASSWORD=Gemreserve@2026`
+- `DATABASE_POOL_SIZE=10`
+
+Then deploy the app to Cloudpanel as a Node.js application.
+
+### Database setup
+
+Create MySQL tables with UTC timestamps before running the app. See `database-schema.sql` for the required schema.
 
 ## 📖 Learn More
 
