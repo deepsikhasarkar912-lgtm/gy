@@ -31,7 +31,7 @@ export function toUtcIso(value: Date | string | number): string {
  */
 export function formatUtcForDisplay(
   value: Date | string | number,
-  locale: string = undefined,
+  locale?: string,
   options?: Intl.DateTimeFormatOptions
 ): string {
   return new Intl.DateTimeFormat(locale, {
