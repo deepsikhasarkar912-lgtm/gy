@@ -85,9 +85,12 @@ src/
 ## 🚀 Build & Deploy
 
 ```bash
-npm run build    # Build for production
-npm start        # Start production server
+npm run build    # Build for production using UTC timezone
+npm start        # Start production server using UTC timezone
 ```
+
+This project is configured to run with `TZ=Etc/UTC` in production.
+All application timestamps should be stored in UTC using ISO 8601 or Unix epoch format, with local time zone conversion reserved for UI display only.
 
 Deploy to Vercel, Netlify, or any Node.js hosting.
 

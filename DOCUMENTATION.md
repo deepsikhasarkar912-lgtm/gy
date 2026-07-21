@@ -260,6 +260,10 @@ See `src/components/sections/` for examples of:
 Create a `.env.local` file:
 
 ```env
+# Canonical server timezone for all environments
+# All timestamps should be stored in UTC using ISO 8601 or Unix epoch format.
+TZ=Etc/UTC
+
 # Optional analytics
 NEXT_PUBLIC_GA_ID=your-ga-id
 

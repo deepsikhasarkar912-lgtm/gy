@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "description": "Premium scroll-driven website inspired by BoilerLab, Apple, Stripe, and Linear",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev": "TZ=Etc/UTC next dev",
+    "build": "TZ=Etc/UTC next build",
+    "start": "TZ=Etc/UTC next start",
     "lint": "next lint"
   },
   "dependencies": {

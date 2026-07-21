@@ -6,6 +6,40 @@ export function clamp(value: number, min: number, max: number): number {
 }
 
 /**
+ * Get current UTC timestamp in ISO 8601 format
+ */
+export function getUtcNowIso(): string {
+  return new Date().toISOString();
+}
+
+/**
+ * Get current UTC timestamp as Unix milliseconds
+ */
+export function getUtcNowUnix(): number {
+  return Date.now();
+}
+
+/**
+ * Convert a Date, number, or string into an ISO 8601 UTC timestamp
+ */
+export function toUtcIso(value: Date | string | number): string {
+  return new Date(value).toISOString();
+}
+
+/**
+ * Format a UTC timestamp for local user display without mutating stored values.
+ */
+export function formatUtcForDisplay(
+  value: Date | string | number,
+  locale: string = undefined,
+  options?: Intl.DateTimeFormatOptions
+): string {
+  return new Intl.DateTimeFormat(locale, {
+    ...options,
+  }).format(new Date(value));
+}
+
+/**
  * Linear interpolation between two values
  */
 export function lerp(a: number, b: number, t: number): number {
